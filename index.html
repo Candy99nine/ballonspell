@@ -103,6 +103,68 @@ button { font-family: inherit; }
 .btn--secondary:hover { background: #f2faff; transform: translateY(-1px); }
 .btn--secondary:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(54, 135, 196, .14); }
 
+/* ---------- 游戏内工具条（看答案 / 返回主页） ---------- */
+.game-tools {
+  width: 100%; max-width: 1240px; margin: 0 auto; flex: 0 0 auto;
+  display: flex; justify-content: flex-end; align-items: center; gap: 8px;
+}
+.tool-btn {
+  appearance: none; cursor: pointer; font-family: inherit; font-weight: 900;
+  padding: 5px 14px; border-radius: 999px; border: 2px solid #b9dcfa; background: #ffffff; color: #1f7ae0;
+  font-size: clamp(13px, 1.05vw, 15px); line-height: 1.3; white-space: nowrap;
+  box-shadow: 0 3px 0 rgba(54, 135, 196, .16);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform .12s ease, background .12s ease, opacity .12s ease;
+}
+.tool-btn:hover { background: #f2faff; }
+.tool-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(54, 135, 196, .16); }
+.tool-btn:focus-visible { outline: 3px solid #143c63; outline-offset: 2px; }
+.tool-btn--ghost { color: #8a5a33; border-color: #f2d8bf; }
+.tool-btn--ghost:hover { background: #fff8f1; }
+.tool-btn[disabled] { opacity: .45; cursor: default; transform: none; box-shadow: none; }
+.tool-btn[hidden] { display: none; }
+.practice-hint {
+  margin-right: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 5px 14px; border-radius: 999px; background: rgba(255, 255, 255, .9);
+  border: 2px solid #bfe6f5; color: #14607f; font-weight: 900;
+  font-size: clamp(12px, 1.05vw, 15px); box-shadow: 0 6px 16px rgba(30, 110, 160, .12);
+  animation: fadeIn .2s ease;
+}
+.practice-hint[hidden] { display: none; }
+.practice-hint strong { font-family: var(--font-en); font-size: clamp(17px, 1.9vw, 23px); color: #e36a00; letter-spacing: .06em; }
+.practice-hint span[lang] { color: #3f6788; }
+.practice-hint em { font-style: normal; color: #5d809c; font-weight: 700; white-space: nowrap; }
+.practice-hint.is-blind strong { color: #9ab0c2; letter-spacing: .1em; font-size: clamp(19px, 2vw, 25px); }
+.practice-hint .peek-btn {
+  appearance: none; cursor: pointer; font-family: inherit; font-weight: 900;
+  padding: 3px 10px; border-radius: 999px; border: 2px solid #ffd9a8; background: #fff8ec; color: #b45a00;
+  font-size: clamp(11px, .95vw, 13px); line-height: 1.3; white-space: nowrap; flex: 0 0 auto;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.practice-hint .peek-btn[hidden] { display: none; }
+.practice-hint .peek-btn[disabled] { opacity: .5; cursor: default; }
+.practice-hint .peek-btn:hover { background: #fff1dc; }
+
+/* ---------- 确认框 ---------- */
+.modal-mask {
+  position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(20, 50, 90, .45);
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .18s ease, visibility .18s ease;
+}
+.modal-mask.is-show { opacity: 1; visibility: visible; pointer-events: auto; }
+.modal {
+  width: 100%; max-width: 380px; background: #fff; border-radius: 26px; padding: 22px 20px 18px;
+  text-align: center; box-shadow: 0 12px 0 rgba(54, 135, 196, .14), 0 26px 44px rgba(30, 80, 130, .3);
+  transform: translateY(10px) scale(.96); transition: transform .18s cubic-bezier(.2, 1.4, .5, 1);
+}
+.modal-mask.is-show .modal { transform: none; }
+.modal h3 { margin: 0 0 8px; font-size: clamp(19px, 1.6vw, 22px); font-weight: 900; color: var(--ink); }
+.modal p { margin: 0 0 16px; font-size: 14px; font-weight: 700; line-height: 1.6; color: #5b7f9c; }
+.modal-row { display: flex; gap: 10px; }
+.modal-row .btn { flex: 1; padding: 12px 10px; font-size: 15px; }
+.modal-btn-cancel { background: #ffffff; color: #5b7f9c; border: 2px solid #dbeaf7; box-shadow: 0 5px 0 rgba(54, 135, 196, .12); }
+.modal-btn-cancel:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(54, 135, 196, .12); }
+
 /* ---------- Start screen ---------- */
 .screen--start {
   overflow-y: auto; -webkit-overflow-scrolling: touch;
@@ -195,6 +257,22 @@ button { font-family: inherit; }
 .btn--start { width: 100%; padding: 15px 22px; font-size: clamp(22px, 2.2vw, 28px); display: flex; justify-content: center; align-items: center; gap: 10px; }
 .start-note { margin: 12px 0 0; text-align: center; color: #6789a3; font-size: 14px; font-weight: 600; }
 
+/* 身份选择 */
+.student-panel { margin: 0 0 14px; }
+.student-select-wrap { position: relative; }
+.student-select {
+  appearance: none; -webkit-appearance: none; width: 100%; min-height: 40px;
+  padding: 7px 36px 7px 12px; cursor: pointer;
+  border: 2px solid #cfe8fc; border-radius: 12px; background: #f4fbff; color: #1c6fc7;
+  font-family: inherit; font-size: 15px; font-weight: 900; line-height: 1.2;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: border-color .12s ease, background .12s ease, box-shadow .12s ease;
+}
+.student-select:hover { background: #e9f5ff; }
+.student-select:focus-visible { outline: 3px solid #143c63; outline-offset: 2px; }
+.student-select.is-warn { border-color: #ff7e8c; background: #fff5f6; box-shadow: 0 0 0 3px rgba(255, 138, 150, .28); }
+.student-caret { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); pointer-events: none; font-size: 13px; font-weight: 900; color: #2b6ca7; }
+
 /* ---------- Game screen ---------- */
 .screen--game {
   flex-direction: column; gap: clamp(8px, 1.2vh, 14px);
@@ -250,6 +328,8 @@ button { font-family: inherit; }
 .timer.is-urgent .timer-num { color: var(--red); animation: urgentPulse .5s ease-in-out infinite alternate; }
 .timer.is-urgent .time-fill { background: linear-gradient(90deg, #ff7a59, #ef3340); }
 .timer.is-urgent .time-track { background: #ffe3e5; }
+.timer.is-idle .timer-num { font-size: clamp(16px, 1.5vw, 19px); color: #5d809c; letter-spacing: .04em; }
+.timer.is-idle .timer-unit, .timer.is-idle .time-track { display: none; }
 
 .stage-wrap { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; justify-content: center; }
 .playfield {
@@ -741,6 +821,18 @@ button { font-family: inherit; }
       </div>
 
       <div class="start-card">
+        <div class="student-panel">
+          <div class="unit-head">
+            <span class="unit-label">我的名字</span>
+            <span class="unit-hint" id="studentHint">选一下自己的名字，成绩才会记到你名下</span>
+          </div>
+          <div class="student-select-wrap">
+            <select id="studentSelect" class="student-select" aria-label="选择自己的名字">
+              <option value="">— 先选自己的名字 —</option>
+            </select>
+            <span class="student-caret" aria-hidden="true">▾</span>
+          </div>
+        </div>
         <div class="unit-panel">
           <div class="unit-head">
             <span class="unit-label">练习单元</span>
@@ -759,7 +851,7 @@ button { font-family: inherit; }
         <div class="count-panel">
           <div class="unit-head">
             <span class="unit-label">每局题量</span>
-            <span class="unit-hint" id="countHint">每局 10 词 · 约 1–2 分钟</span>
+            <span class="unit-hint" id="countHint">每局 10 词 · 约 1–3 分钟</span>
           </div>
           <div class="unit-picker count-picker" role="group" aria-label="选择每局题量">
             <button type="button" class="count-btn is-active" data-count="10" aria-pressed="true" title="每局随机抽 10 词">10 词</button>
@@ -787,7 +879,11 @@ button { font-family: inherit; }
           </li>
           <li>
             <span class="how-icon" aria-hidden="true">⏱️</span>
-            <div><strong>10 秒拼完</strong><p>拼对得分，超时会自动显示正确答案。</p></div>
+            <div><strong>10 秒拼完</strong><p>拼对得分，超时会显示正确答案。</p></div>
+          </li>
+          <li>
+            <span class="how-icon" aria-hidden="true">🔁</span>
+            <div><strong>错题再拼一遍</strong><p>超时或看了答案，要照着再拼一遍才进下一轮，答案 3 秒后遮住。</p></div>
           </li>
         </ol>
         <div class="level-track" id="levelTrack" aria-label="难度递进：前三轮 1 到 3 个字母的短词，中间四轮 4 到 5 个字母，最后三轮 6 个以上或含重复字母的长词">
@@ -830,15 +926,23 @@ button { font-family: inherit; }
       </div>
     </header>
 
+    <div class="game-tools">
+      <div class="practice-hint" id="practiceHint" hidden>
+        <span>跟着拼一遍：</span><strong id="practiceWord" lang="en"></strong><span id="practiceZh" lang="zh"></span><em id="practiceNote">点气球按顺序拼出来</em><button id="peekBtn" type="button" class="peek-btn" hidden>👀 再看一眼</button>
+      </div>
+      <button id="answerBtn" type="button" class="tool-btn" aria-label="看答案" title="直接看这个单词的正确拼法（会记进错题本）">👀 看答案</button>
+      <button id="homeBtn" type="button" class="tool-btn tool-btn--ghost" aria-label="返回主页" title="回到主页，本局记录不上传">🏠 返回主页</button>
+    </div>
+
     <main class="stage-wrap">
       <div id="playfield" class="playfield" aria-label="字母气球区域">
         <div id="toast" class="toast" role="status" aria-live="polite"></div>
         <div id="answerReveal" class="answer-reveal" role="alert" hidden>
           <div class="answer-card">
-            <div class="answer-icon" aria-hidden="true">⏰</div>
-            <p class="answer-kicker">时间到！正确答案是</p>
+            <div class="answer-icon" aria-hidden="true" id="answerIcon">⏰</div>
+            <p class="answer-kicker" id="answerKicker">时间到！正确答案是</p>
             <div class="answer-word"><span id="answerEn" lang="en"></span><span id="answerZh"></span></div>
-            <p class="answer-tip">没关系，记住拼法，下一轮继续加油！</p>
+            <p class="answer-tip" id="answerTip">没关系，记住拼法，下一轮继续加油！</p>
           </div>
         </div>
       </div>
@@ -913,6 +1017,18 @@ button { font-family: inherit; }
     <span class="meadow-flower f3">🌷</span>
     <span class="meadow-flower f4">🌼</span>
   </div>
+
+  <!-- 确认框（看答案 / 返回主页） -->
+  <div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+    <div class="modal">
+      <h3 id="modalTitle">提示</h3>
+      <p id="modalText"></p>
+      <div class="modal-row">
+        <button id="modalCancel" type="button" class="btn modal-btn-cancel">再想想</button>
+        <button id="modalOk" type="button" class="btn btn--primary">确定</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -937,6 +1053,22 @@ button { font-family: inherit; }
   const WORD_BONUS = 20;
   const TIME_BONUS_PER_SEC = 5;
   const MAX_TIME_BONUS = Math.round(ROUND_MS / 1000) * TIME_BONUS_PER_SEC;
+
+  /* ============================================================
+     数据回收（QuickForm）
+     - 每局结束，把本局每一轮的答题明细 POST 到下面这个收件地址
+     - 后台按提交的键自动建列，无需手动配置字段
+     - 提交为「发了就不管」：断网、失败都不影响游戏本身
+     ============================================================ */
+  const QUICKFORM_API = 'https://quickform.cn/api/v1s185ukra';
+  const IDENTITY_KEY = 'balloon_student_id';
+  // 班级名单（已按拼音首字母排序，编号 01–29 即学号）
+  const STUDENTS = [
+    '郭津杭', '李思蕊', '刘承晔', '刘恩山', '刘翰璋', '刘昊哲', '刘铭浩', '刘依牧',
+    '刘怡甯', '刘羽默', '刘振凯', '刘子霖', '刘梓颖桦', '王溪芮', '许钰涵', '杨淇淋',
+    '杨熙硕', '杨惜雅', '张晨旭', '张美兰', '张恬伊', '张熙若霖', '张栩飒', '张钰澍',
+    '张悦晴', '张运达', '张泽航', '张梓栋', '张梓濠'
+  ];
 
   const COLORS = [
     { c1: '#ff8a96', c2: '#ff5263', c3: '#d92d45' },
@@ -1059,6 +1191,8 @@ button { font-family: inherit; }
     gameScreen: document.getElementById('gameScreen'),
     resultScreen: document.getElementById('resultScreen'),
     startBtn: document.getElementById('startBtn'),
+    studentSelect: document.getElementById('studentSelect'),
+    studentHint: document.getElementById('studentHint'),
     againBtn: document.getElementById('againBtn'),
     changeUnitBtn: document.getElementById('changeUnitBtn'),
     unitButtons: document.querySelectorAll('.unit-btn'),
@@ -1081,8 +1215,23 @@ button { font-family: inherit; }
     playfield: document.getElementById('playfield'),
     toast: document.getElementById('toast'),
     answerReveal: document.getElementById('answerReveal'),
+    answerIcon: document.getElementById('answerIcon'),
+    answerKicker: document.getElementById('answerKicker'),
+    answerTip: document.getElementById('answerTip'),
     answerEn: document.getElementById('answerEn'),
     answerZh: document.getElementById('answerZh'),
+    answerBtn: document.getElementById('answerBtn'),
+    homeBtn: document.getElementById('homeBtn'),
+    practiceHint: document.getElementById('practiceHint'),
+    practiceWord: document.getElementById('practiceWord'),
+    practiceZh: document.getElementById('practiceZh'),
+    practiceNote: document.getElementById('practiceNote'),
+    peekBtn: document.getElementById('peekBtn'),
+    modalMask: document.getElementById('modalMask'),
+    modalTitle: document.getElementById('modalTitle'),
+    modalText: document.getElementById('modalText'),
+    modalOk: document.getElementById('modalOk'),
+    modalCancel: document.getElementById('modalCancel'),
     resultBadge: document.getElementById('resultBadge'),
     resultTitle: document.getElementById('resultTitle'),
     resultSummary: document.getElementById('resultSummary'),
@@ -1114,8 +1263,173 @@ button { font-family: inherit; }
     selectedCount: DEFAULT_ROUND_COUNT,
     selectedMode: 'standard',
     mistakes: [],
-    previewQuiz: null
+    previewQuiz: null,
+    gameUnit: 0,
+    gameMode: 'standard',
+    uploaded: false,
+    modalOk: null,
+    modalCancelCb: null
   };
+
+  /* ---------- 身份与数据回收 ---------- */
+  function pad2(value) {
+    return String(value).padStart(2, '0');
+  }
+
+  function studentLabel(index) {
+    return pad2(index + 1) + ' ' + STUDENTS[index];
+  }
+
+  // 后台只存脱敏标识：sid学号-名字后两字（去姓，四字名取末两字）
+  function studentToken(index) {
+    const name = String(STUDENTS[index] || '');
+    return 'sid' + (index + 1) + '-' + (name.length > 2 ? name.slice(-2) : name);
+  }
+
+  function currentStudentIndex() {
+    if (!dom.studentSelect) return -1;
+    const raw = String(dom.studentSelect.value).trim();
+    if (raw === '') return -1;
+    const index = Number(raw);
+    return Number.isInteger(index) && index >= 0 && index < STUDENTS.length ? index : -1;
+  }
+
+  function updateStudentHint() {
+    if (!dom.studentHint || !dom.studentSelect) return;
+    const index = currentStudentIndex();
+    if (index < 0) {
+      dom.studentHint.textContent = '选一下自己的名字，成绩才会记到你名下';
+      return;
+    }
+    dom.studentHint.textContent = '已选：' + studentLabel(index) + ' · 每局结束自动交给老师';
+    dom.studentSelect.classList.remove('is-warn');
+  }
+
+  function handleStudentChange() {
+    const index = currentStudentIndex();
+    if (dom.studentSelect) dom.studentSelect.classList.remove('is-warn');
+    try {
+      if (index >= 0) window.localStorage.setItem(IDENTITY_KEY, String(index));
+      else window.localStorage.removeItem(IDENTITY_KEY);
+    } catch (error) { /* 隐私模式下忽略存储异常 */ }
+    updateStudentHint();
+  }
+
+  function fillStudentSelect() {
+    if (!dom.studentSelect) return;
+    const options = ['<option value="">— 先选自己的名字 —</option>'];
+    STUDENTS.forEach((name, index) => {
+      options.push('<option value="' + index + '">' + studentLabel(index) + '</option>');
+    });
+    dom.studentSelect.innerHTML = options.join('');
+    let saved = null;
+    try { saved = window.localStorage.getItem(IDENTITY_KEY); } catch (error) { /* 忽略 */ }
+    const index = Number(saved);
+    if (saved !== null && Number.isInteger(index) && index >= 0 && index < STUDENTS.length) {
+      dom.studentSelect.value = String(index);
+    }
+    updateStudentHint();
+  }
+
+  function timeStampLabel(date) {
+    const d = date || new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
+      ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+
+  function makeSessionId() {
+    const d = new Date();
+    return String(d.getFullYear()) + pad2(d.getMonth() + 1) + pad2(d.getDate()) +
+      pad2(d.getHours()) + pad2(d.getMinutes()) + '-' + Math.random().toString(36).slice(2, 6);
+  }
+
+  function postRow(payload) {
+    try {
+      window.fetch(QUICKFORM_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(() => { /* 静默失败，不影响游戏 */ });
+    } catch (error) { /* 静默失败，不影响游戏 */ }
+  }
+
+  // 看答案 / 超时之后的跟拼练习结果，后台单列一列，方便看孩子是「看完就拼」还是「看完就跑」
+  function practiceLabel(record) {
+    if (record.completed) return '';
+    if (record.practice === '完成') {
+      const sec = ((record.practiceMs || 0) / 1000).toFixed(1);
+      const peeks = record.peekCount ? '·偷看 ' + record.peekCount + ' 次' : '';
+      return '完成 ' + sec + ' 秒' + peeks;
+    }
+    return '未完成';
+  }
+
+  function uploadSession(records) {
+    const index = currentStudentIndex();
+    if (index < 0 || !records || !records.length) return;
+    const student = studentToken(index);
+    const unitText = state.gameUnit ? unitName(state.gameUnit) : '全部单元';
+    const modeText = state.gameMode === 'challenge' ? '挑战' : '标准';
+    const session = makeSessionId();
+    const time = timeStampLabel();
+    const base = {
+      student: student,
+      recordType: '',
+      unit: unitText,
+      mode: modeText,
+      session: session,
+      round: '',
+      word: '',
+      meaning: '',
+      result: '',
+      letters: '',
+      seconds: '',
+      wrongTaps: '',
+      practice: '',
+      total: '',
+      right: '',
+      score: '',
+      duration: '',
+      wrongWords: '',
+      source: '气球拼写',
+      time: time
+    };
+
+    const queue = [];
+    const mistakes = records.filter((record) => !record.completed || record.wrongTaps > 0);
+    mistakes.forEach((record) => {
+      queue.push(Object.assign({}, base, {
+        recordType: '错题',
+        round: record.index,
+        word: record.en,
+        meaning: record.zh,
+        result: record.completed ? '拼对' : (record.reason === '看答案' ? '看答案' : '超时'),
+        letters: record.correctLetters + '/' + record.totalLetters,
+        seconds: record.completed ? (record.timeMs / 1000).toFixed(1) : '',
+        wrongTaps: record.wrongTaps,
+        practice: practiceLabel(record),
+        score: record.earned
+      }));
+    });
+
+    const right = records.filter((record) => record.completed).length;
+    const duration = records.reduce((sum, record) => sum + (record.timeMs || 0), 0) / 1000;
+    queue.push(Object.assign({}, base, {
+      recordType: '局汇总',
+      total: records.length,
+      right: right,
+      score: state.score,
+      duration: duration.toFixed(0),
+      wrongWords: mistakes.map((record) => record.en).join('、'),
+      source: '气球拼写-汇总'
+    }));
+
+    queue.forEach((payload, i) => {
+      if (i === 0) postRow(payload);
+      else window.setTimeout(() => postRow(payload), i * 150);
+    });
+  }
 
   /* ---------- 工具函数 ---------- */
   function shuffle(list) {
@@ -1373,7 +1687,7 @@ button { font-family: inherit; }
     if (dom.countHint) {
       if (mode === 'all') dom.countHint.textContent = '本局全部 ' + size + ' 词';
       else if (mode === 20) dom.countHint.textContent = '每局 20 词 · 约 2–4 分钟';
-      else dom.countHint.textContent = '每局 10 词 · 约 1–2 分钟';
+      else dom.countHint.textContent = '每局 10 词 · 约 1–3 分钟';
     }
 
     if (rebuildPreview) {
@@ -1609,6 +1923,213 @@ button { font-family: inherit; }
     }
   }
 
+  /* ---------- 计时暂停（确认框打开时不让时间偷偷跑掉） ---------- */
+  function pauseRound() {
+    const round = state.current;
+    if (!round || round.status !== 'playing' || round.pauseAt) return;
+    round.pauseAt = performance.now();
+    stopTimer();
+  }
+
+  function resumeRound() {
+    const round = state.current;
+    if (!round || round.status !== 'playing' || !round.pauseAt) return;
+    const paused = performance.now() - round.pauseAt;
+    round.pauseAt = 0;
+    round.startedAt += paused;
+    round.deadline += paused;
+    state.timerId = window.setInterval(tick, 50);
+  }
+
+  /* ---------- 确认框 ---------- */
+  function confirmModal(title, text, okText, onOk, onCancel) {
+    dom.modalTitle.textContent = title;
+    dom.modalText.textContent = text;
+    dom.modalOk.textContent = okText || '确定';
+    state.modalOk = typeof onOk === 'function' ? onOk : null;
+    state.modalCancelCb = typeof onCancel === 'function' ? onCancel : null;
+    dom.modalMask.classList.add('is-show');
+    try { dom.modalCancel.focus({ preventScroll: true }); } catch (error) { /* 忽略焦点异常 */ }
+  }
+
+  function closeModal() {
+    dom.modalMask.classList.remove('is-show');
+    state.modalOk = null;
+    state.modalCancelCb = null;
+  }
+
+  function cancelModal() {
+    const cb = state.modalCancelCb;
+    closeModal();
+    if (cb) cb();
+  }
+
+  function acceptModal() {
+    const cb = state.modalOk;
+    closeModal();
+    if (cb) cb();
+  }
+
+  /* ---------- 看答案 ---------- */
+  function showAnswerCard(round, kind) {
+    const isReveal = kind === 'answer';
+    dom.answerIcon.textContent = isReveal ? '👀' : '⏰';
+    dom.answerKicker.textContent = isReveal ? '这就是正确答案' : '时间到！正确答案是';
+    dom.answerTip.textContent = isReveal
+      ? '看完自己再拼一遍，拼完就进下一轮'
+      : '记住拼法，马上自己拼一遍就进下一轮';
+    dom.answerEn.textContent = round.en;
+    dom.answerZh.textContent = round.zh;
+    dom.answerEn.classList.toggle('is-long', round.lettersText.length >= 8 && round.lettersText.length < 10);
+    dom.answerEn.classList.toggle('is-xlong', round.lettersText.length >= 10);
+    dom.answerReveal.hidden = false;
+  }
+
+  function requestAnswer() {
+    const round = state.current;
+    if (!round || round.status !== 'playing') return;
+    pauseRound();
+    confirmModal(
+      '确定要看答案吗？',
+      '这一轮会直接记进错题本，也会上传给老师，回家要把它订正对。',
+      '确定要看',
+      () => {
+        if (!state.current || state.current.status !== 'playing') return;
+        finishRound(false, 'answer');
+      },
+      resumeRound
+    );
+  }
+
+  /* ---------- 看完答案后的跟拼练习（看一遍还要自己拼一遍） ---------- */
+  const PRACTICE_LOOK_MS = 3000;
+  const PRACTICE_PEEK_MS = 2000;
+
+  function practiceDwell(round) {
+    return clamp(round.lettersText.length * 260 + 1600, 2200, 4200);
+  }
+
+  function clearPracticeTimers(round) {
+    if (!round) return;
+    window.clearTimeout(round.hideTimerId);
+    window.clearTimeout(round.peekTimerId);
+    round.hideTimerId = 0;
+    round.peekTimerId = 0;
+  }
+
+  // 跟拼条上的答案：先给 3 秒看，之后遮住让孩子凭记忆拼；卡住了可以「再看一眼」看 2 秒
+  function showPracticeWord(round, visible, note) {
+    if (!round) return;
+    if (visible) {
+      dom.practiceWord.textContent = round.en;
+      dom.practiceWord.classList.remove('is-blind');
+      dom.practiceZh.textContent = '（' + round.zh + '）';
+      dom.practiceZh.hidden = false;
+    } else {
+      dom.practiceWord.textContent = '_'.repeat(Math.max(1, round.lettersText.length));
+      dom.practiceWord.classList.add('is-blind');
+      dom.practiceZh.textContent = '';
+      dom.practiceZh.hidden = true;
+    }
+    dom.practiceNote.textContent = note;
+    dom.practiceHint.classList.toggle('is-blind', !visible);
+  }
+
+  function hidePracticeAnswer(round) {
+    if (!round || round.status !== 'practice' || round.peeking) return;
+    showPracticeWord(round, false, '凭记忆拼出来');
+    dom.peekBtn.hidden = false;
+  }
+
+  function peekPracticeAnswer() {
+    const round = state.current;
+    if (!round || round.status !== 'practice' || round.peeking) return;
+    round.peeking = true;
+    round.peekCount = (round.peekCount || 0) + 1;
+    showPracticeWord(round, true, '2 秒后遮住');
+    dom.peekBtn.disabled = true;
+    window.clearTimeout(round.peekTimerId);
+    round.peekTimerId = window.setTimeout(() => {
+      round.peeking = false;
+      dom.peekBtn.disabled = false;
+      if (round.status === 'practice') hidePracticeAnswer(round);
+    }, PRACTICE_PEEK_MS);
+  }
+
+  function enterPractice(round) {
+    if (!round || !round.record) return;
+    round.status = 'practice';
+    round.current = 0;
+    round.practiceWrongTaps = 0;
+    round.practiceAt = performance.now();
+    round.peekCount = 0;
+    round.peeking = false;
+    dom.answerReveal.hidden = true;
+    dom.practiceHint.hidden = false;
+    dom.peekBtn.hidden = true;
+    dom.peekBtn.disabled = false;
+    dom.answerBtn.hidden = true;
+    showPracticeWord(round, true, '点气球按顺序拼出来');
+    window.clearTimeout(round.hideTimerId);
+    round.hideTimerId = window.setTimeout(() => hidePracticeAnswer(round), PRACTICE_LOOK_MS);
+    dom.timerBox.classList.remove('is-urgent');
+    dom.timerBox.classList.add('is-idle');
+    dom.timeNum.textContent = '不限时';
+    dom.timerBox.setAttribute('aria-label', '跟拼练习中，不限时');
+    dom.timeFill.style.width = '0%';
+    renderSlots(round, {});
+    buildBalloons(round);
+    layoutBalloons();
+    showToast('先看一眼答案，3 秒后要自己拼 👇');
+  }
+
+  function completePractice(round) {
+    const record = round.record;
+    round.status = 'practice-done';
+    clearPracticeTimers(round);
+    dom.peekBtn.hidden = true;
+    const ms = performance.now() - (round.practiceAt || performance.now());
+    if (record) {
+      record.practice = '完成';
+      record.practiceMs = ms;
+      record.practiceWrongTaps = round.practiceWrongTaps;
+      record.peekCount = round.peekCount || 0;
+    }
+    AudioEngine.ding();
+    showToast('👏 跟拼完成，下一轮继续！');
+    advanceAfter(900);
+  }
+
+  /* ---------- 返回主页 ---------- */
+  function requestHome() {
+    if (state.screen !== 'game') {
+      exitToHome();
+      return;
+    }
+    pauseRound();
+    confirmModal(
+      '要回主页吗？',
+      '这一局还没做完，现在退出的话，本局记录不会上传给老师。',
+      '确定返回',
+      exitToHome,
+      resumeRound
+    );
+  }
+
+  function exitToHome() {
+    stopSpeaking();
+    stopTimer();
+    clearPracticeTimers(state.current);
+    state.roundToken += 1;
+    state.current = null;
+    dom.answerReveal.hidden = true;
+    dom.practiceHint.hidden = true;
+    dom.peekBtn.hidden = true;
+    dom.answerBtn.hidden = false;
+    dom.toast.classList.remove('is-show');
+    goHome();
+  }
+
   function showToast(message) {
     dom.toast.textContent = message;
     dom.toast.classList.remove('is-show');
@@ -1799,16 +2320,21 @@ button { font-family: inherit; }
       status: 'playing',
       startedAt: 0,
       deadline: 0,
+      pauseAt: 0,
       lastSec: 10
     };
     state.current = round;
 
     dom.answerReveal.hidden = true;
     dom.toast.classList.remove('is-show');
+    dom.practiceHint.hidden = true;
+    dom.peekBtn.hidden = true;
+    dom.answerBtn.hidden = false;
     dom.roundNow.textContent = String(state.roundIndex + 1);
     dom.scoreNow.textContent = String(state.score);
     dom.meaningText.textContent = round.zh;
     dom.timerBox.classList.remove('is-urgent');
+    dom.timerBox.classList.remove('is-idle');
     renderSlots(round, {});
     buildBalloons(round);
     layoutBalloons();
@@ -1823,7 +2349,9 @@ button { font-family: inherit; }
 
   function handleBalloonClick(id) {
     const round = state.current;
-    if (!round || round.status !== 'playing') return;
+    if (!round) return;
+    const practicing = round.status === 'practice';
+    if (!practicing && round.status !== 'playing') return;
     const item = round.letters[id];
     if (!item || !item.el || item.status !== 'alive') return;
 
@@ -1838,21 +2366,25 @@ button { font-family: inherit; }
       AudioEngine.pop();
 
       round.current += 1;
-      state.score += LETTER_POINTS;
-      dom.scoreNow.textContent = String(state.score);
+      if (!practicing) {
+        state.score += LETTER_POINTS;
+        dom.scoreNow.textContent = String(state.score);
+      }
       renderSlots(round, { newest: round.current - 1 });
 
       window.setTimeout(() => { button.hidden = true; }, 500);
 
       if (round.current >= round.lettersText.length) {
-        finishRound(true);
+        if (practicing) completePractice(round);
+        else finishRound(true);
       }
       return;
     }
 
     // 点错：不消失、不扣分，摇晃 + 红色 ✗ + 低音
     item.status = 'shaking';
-    round.wrongTaps += 1;
+    if (practicing) round.practiceWrongTaps += 1;
+    else round.wrongTaps += 1;
     const inner = button.querySelector('.balloon-inner');
     button.classList.remove('show-x');
     inner.classList.remove('shake');
@@ -1869,13 +2401,15 @@ button { font-family: inherit; }
     }, 430);
   }
 
-  function finishRound(success) {
+  function finishRound(success, reason) {
     const round = state.current;
     if (!round || round.status !== 'playing') return;
     round.status = 'resolving';
     stopTimer();
+    if (round.pauseAt) round.pauseAt = 0;
 
     let record;
+    let delay;
     if (success) {
       const elapsedMs = clamp(performance.now() - round.startedAt, 0, ROUND_MS);
       const remainingMs = Math.max(0, ROUND_MS - elapsedMs);
@@ -1894,6 +2428,7 @@ button { font-family: inherit; }
         unit: round.unit,
         tier: round.tier,
         completed: true,
+        reason: '拼对',
         timeMs: elapsedMs,
         remainingSec,
         correctLetters: round.current,
@@ -1909,8 +2444,11 @@ button { font-family: inherit; }
       window.setTimeout(() => AudioEngine.ding(), 150);
       speakWord(round.en);
       showToast('🎉 拼对啦！+' + earned + ' 分');
+      delay = 1000;
       round.status = 'done';
     } else {
+      const showingAnswer = reason === 'answer';
+      const elapsedMs = clamp(performance.now() - round.startedAt, 0, ROUND_MS);
       const earned = round.current * LETTER_POINTS;
       record = {
         index: state.roundIndex + 1,
@@ -1920,7 +2458,8 @@ button { font-family: inherit; }
         unit: round.unit,
         tier: round.tier,
         completed: false,
-        timeMs: ROUND_MS,
+        reason: showingAnswer ? '看答案' : '超时',
+        timeMs: showingAnswer ? elapsedMs : ROUND_MS,
         remainingSec: 0,
         correctLetters: round.current,
         totalLetters: round.lettersText.length,
@@ -1931,20 +2470,36 @@ button { font-family: inherit; }
       };
 
       renderSlots(round, { revealAll: true, answerMode: true });
-      updateTimerUI(0, 0);
-      dom.answerEn.textContent = round.en;
-      dom.answerZh.textContent = round.zh;
-      dom.answerEn.classList.toggle('is-long', round.lettersText.length >= 8 && round.lettersText.length < 10);
-      dom.answerEn.classList.toggle('is-xlong', round.lettersText.length >= 10);
-      dom.answerReveal.hidden = false;
-      AudioEngine.timeUp();
-      round.status = 'done';
+      updateTimerUI(showingAnswer ? Math.max(0, Math.ceil((ROUND_MS - elapsedMs) / 1000)) : 0, Math.max(0, ROUND_MS - elapsedMs));
+      showAnswerCard(round, showingAnswer ? 'answer' : 'timeout');
+      if (showingAnswer) {
+        AudioEngine.beep();
+        window.setTimeout(() => speakWord(round.en), 260);
+      } else {
+        AudioEngine.timeUp();
+      }
+      delay = 1800;
     }
 
     state.records.push(record);
-    const token = state.roundToken;
-    const delay = success ? 1000 : 1800;
+    round.record = record;
 
+    // 没拼对（超时 / 看答案）：先让孩子把答案看清楚，再让他自己拼一遍，拼完才进下一轮
+    if (!success) {
+      const token = state.roundToken;
+      window.setTimeout(() => {
+        if (token !== state.roundToken) return;
+        if (state.current !== round) return;
+        enterPractice(round);
+      }, practiceDwell(round));
+      return;
+    }
+
+    advanceAfter(delay);
+  }
+
+  function advanceAfter(delay) {
+    const token = state.roundToken;
     window.setTimeout(() => {
       if (token !== state.roundToken) return;
       if (state.roundIndex + 1 < state.quiz.length) {
@@ -1957,10 +2512,24 @@ button { font-family: inherit; }
   }
 
   function startGame() {
+    if (currentStudentIndex() < 0) {
+      if (dom.studentHint) dom.studentHint.textContent = '请先在上面选一下自己的名字 👆';
+      if (dom.studentSelect) {
+        dom.studentSelect.classList.add('is-warn');
+        try {
+          dom.studentSelect.scrollIntoView({ block: 'center' });
+          dom.studentSelect.focus({ preventScroll: true });
+        } catch (error) { /* 忽略焦点异常 */ }
+      }
+      return;
+    }
     AudioEngine.unlock();
     stopSpeaking();
     stopTimer();
     state.roundToken += 1;
+    state.gameUnit = state.selectedUnit;
+    state.gameMode = state.selectedMode;
+    state.uploaded = false;
     state.quiz = state.previewQuiz && state.previewQuiz.length ? state.previewQuiz : buildQuiz(state.selectedUnit, state.selectedCount);
     state.previewQuiz = null;
     state.records = [];
@@ -1984,11 +2553,15 @@ button { font-family: inherit; }
   function goHome() {
     stopSpeaking();
     stopTimer();
+    clearPracticeTimers(state.current);
     state.roundToken += 1;
     state.current = null;
     state.previewQuiz = null;
     dom.answerReveal.hidden = true;
     dom.toast.classList.remove('is-show');
+    dom.practiceHint.hidden = true;
+    dom.peekBtn.hidden = true;
+    dom.answerBtn.hidden = false;
     setScreen('start');
     refreshUnitUI(true);
     dom.startScreen.scrollTop = 0;
@@ -2017,13 +2590,17 @@ button { font-family: inherit; }
           times: 0,
           wrongTaps: 0,
           timeouts: 0,
+          reveals: 0,
           rounds: []
         };
         map.set(key, item);
       }
       item.times += 1;
       item.wrongTaps += wrongTaps;
-      if (!record.completed) item.timeouts += 1;
+      if (!record.completed) {
+        if (record.reason === '看答案') item.reveals += 1;
+        else item.timeouts += 1;
+      }
       item.rounds.push(record.index);
     });
     return Array.from(map.values());
@@ -2033,6 +2610,7 @@ button { font-family: inherit; }
     const parts = [];
     if (m.wrongTaps > 0) parts.push('点错 ' + m.wrongTaps + ' 次');
     if (m.timeouts > 0) parts.push('超时 ' + m.timeouts + ' 次');
+    if (m.reveals > 0) parts.push('看答案 ' + m.reveals + ' 次');
     const detail = parts.join(' · ');
     return m.times > 1 ? ('错 ' + m.times + ' 轮：' + detail) : detail;
   }
@@ -2387,12 +2965,17 @@ button { font-family: inherit; }
       meta.className = 'item-meta';
       const status = document.createElement('span');
       status.className = 'status-badge';
-      status.textContent = record.completed ? '✓ 拼对' : '⏰ 超时';
+      status.textContent = record.completed ? '✓ 拼对' : (record.reason === '看答案' ? '👀 看答案' : '⏰ 超时');
       const detail = document.createElement('span');
       detail.className = 'item-detail';
-      let detailText = record.completed
-        ? (record.timeMs / 1000).toFixed(1) + ' 秒 · +' + record.earned + ' 分'
-        : '拼对 ' + record.correctLetters + '/' + record.totalLetters + ' 个字母 · +' + record.earned + ' 分';
+      let detailText;
+      if (record.completed) {
+        detailText = (record.timeMs / 1000).toFixed(1) + ' 秒 · +' + record.earned + ' 分';
+      } else {
+        const head = record.reason === '看答案' ? '看了答案' : '超时';
+        detailText = head + ' · ' + (record.practice === '完成' ? '跟拼完成' : '跟拼未完成') + ' · ' +
+          '拼对 ' + record.correctLetters + '/' + record.totalLetters + ' 个字母 · +' + record.earned + ' 分';
+      }
       if (record.wrongTaps > 0) detailText += ' · 点错 ' + record.wrongTaps + ' 次';
       detail.textContent = detailText;
       meta.append(status, detail);
@@ -2400,6 +2983,11 @@ button { font-family: inherit; }
       item.append(number, wordWrap, meta);
       dom.resultList.appendChild(item);
     });
+
+    if (!state.uploaded) {
+      state.uploaded = true;
+      uploadSession(state.records);
+    }
 
     dom.resultScreen.scrollTop = 0;
     window.setTimeout(() => {
@@ -2436,6 +3024,21 @@ button { font-family: inherit; }
     });
   });
   dom.saveMistakeBtn.addEventListener('click', handleSaveMistake);
+  dom.answerBtn.addEventListener('click', requestAnswer);
+  dom.peekBtn.addEventListener('click', peekPracticeAnswer);
+  dom.homeBtn.addEventListener('click', requestHome);
+  dom.modalOk.addEventListener('click', acceptModal);
+  dom.modalCancel.addEventListener('click', cancelModal);
+  dom.modalMask.addEventListener('click', (event) => {
+    if (event.target === dom.modalMask) cancelModal();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && dom.modalMask.classList.contains('is-show')) {
+      event.preventDefault();
+      cancelModal();
+    }
+  });
+  if (dom.studentSelect) dom.studentSelect.addEventListener('change', handleStudentChange);
 
   window.addEventListener('resize', layoutBalloons);
   window.addEventListener('orientationchange', () => window.setTimeout(layoutBalloons, 120));
@@ -2452,6 +3055,7 @@ button { font-family: inherit; }
   dom.roundNow.textContent = '1';
   dom.roundTotalText.textContent = '/ 共 10 轮';
   dom.scoreNow.textContent = '0';
+  fillStudentSelect();
   refreshUnitUI(true);
 })();
 </script>
